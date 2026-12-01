@@ -41,7 +41,7 @@ def v(b,w,k,s):
    l=x&-x;z=l.bit_length()-1;x^=l;u=z if q>0 else 31-z
    if(k>>z)&1:a+=q*V;c+=q*H[u]
    else:a+=q*100;c+=q*F[u]
- n=(b|w).bit_count();d=a+c+a*(24-n)//96
+ n=(b|w).bit_count();d=a+c+a*(24-n)//72
  return d if s==0 else-d
 def y(m):
  f=m&31;t=(m>>5)&31;c=(m>>10)&0xFFFFFFFF;k=m>>42;e=S[3];U.append((S[0],S[1],S[2],S[4]));h=(S[2]>>f)&1
@@ -101,10 +101,10 @@ def t(b,w,k,s,z,p,legal):
    if abs((a>>2)-(e>>2))==2:
     f,h=a>>2,(a&3)*2+((a>>2)&1);l,q=e>>2,(e&3)*2+((e>>2)&1);c|=1<<((f+l)//2*4+(((h+q)//2)>>1))
   a=v[0];e=v[-1];r.append((P(a,e,c,(D[s]>>e)&1),u))
- T={};I=[[0,0]for _ in range(64)];J=[0]*2048;S=[b,w,k,s,z];U=[]
+ T={};I=[[0,0]for _ in range(400)];J=[0]*2048;S=[b,w,k,s,z];U=[]
  d=[i for i,_ in r];h=d[0]
  for g in range(1,17):
-  L=0 if g==1 else 5000;n=0;o=0;a=-M-1;w=[]
+  L=0 if g==1 else 6500;n=0;o=0;a=-M-1;w=[]
   for i in d:
    y(i);q=-Q(g-1,-M-1,-a,1);x()
    if o:break
